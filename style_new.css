@@ -1,0 +1,1249 @@
+
+/* ========================================
+   WHEELS ON FIRE - MAIN STYLESHEET
+   ======================================== */
+
+
+/* ========================================
+   1. GENERAL STYLING
+   ======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #0b0b0b;
+    color: white;
+
+    /* ACCESSIBILITY: EASY-TO-READ FONT */
+    font-family: Arial, sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+}
+
+img {
+    max-width: 100%;
+}
+
+
+/* ACCESSIBILITY: KEYBOARD FOCUS */
+
+:focus-visible {
+    outline: 3px solid #c9a45c;
+    outline-offset: 4px;
+}
+
+
+/* ACCESSIBILITY: SKIP NAVIGATION */
+
+.skip-link {
+    position: absolute;
+    top: -60px;
+    left: 10px;
+
+    background-color: #c9a45c;
+    color: black;
+
+    padding: 12px 20px;
+    font-size: 1rem;
+    z-index: 100;
+}
+
+.skip-link:focus {
+    top: 10px;
+}
+
+
+/* ========================================
+   2. NAVIGATION BAR - BOTH PAGES
+   ======================================== */
+
+header {
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+
+    padding: 20px 7%;
+    background-color: #080808;
+    border-bottom: 1px solid #333;
+}
+
+
+/* ACCESSIBILITY: LOGO IS NOT AN H1 */
+
+.site-logo {
+    font-size: 22px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    color: white;
+}
+
+.logo .site-logo {
+    font-size: 20px;
+    letter-spacing: 2px;
+}
+
+.logo .site-logo span {
+    color: #c9a45c;
+}
+
+.logo > p:not(.site-logo) {
+    color: #c9a45c;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-top: 5px;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-transform: uppercase;
+
+    /* ACCESSIBILITY: LARGER TEXT */
+    font-size: 1rem;
+
+    letter-spacing: 1px;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: #c9a45c;
+    text-decoration: underline;
+    text-underline-offset: 6px;
+}
+
+
+/* ACCESSIBILITY: DO NOT USE COLOUR ALONE */
+
+nav a[aria-current="page"] {
+    color: #c9a45c;
+    text-decoration: underline;
+    text-underline-offset: 6px;
+}
+
+.enquire-button {
+    display: inline-block;
+    background-color: #c9a45c;
+    color: black;
+
+    padding: 14px 25px;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-align: center;
+    white-space: nowrap;
+
+    transition: background-color 0.3s;
+}
+
+.enquire-button:hover {
+    background-color: white;
+}
+
+
+/* ========================================
+   3. HOME PAGE - HERO SECTION
+   ======================================== */
+
+.hero {
+    min-height: 650px;
+
+    background-image:
+        linear-gradient(
+            rgba(0, 0, 0, 0.35),
+            rgba(0, 0, 0, 0.8)
+        ),
+        url("https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1800");
+
+    background-size: cover;
+    background-position: center;
+
+    display: flex;
+    align-items: center;
+    padding: 100px 8%;
+}
+
+.hero-text {
+    max-width: 650px;
+}
+
+.small-title {
+    color: #c9a45c;
+    letter-spacing: 4px;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+
+/* ACCESSIBILITY: MAIN PAGE HEADING */
+
+.hero h1 {
+    font-size: 65px;
+    letter-spacing: 5px;
+    line-height: 1.2;
+    margin-bottom: 25px;
+}
+
+.hero-text > p:not(.small-title) {
+    font-size: 18px;
+    color: #ddd;
+    line-height: 1.8;
+}
+
+
+/* ========================================
+   4. BUTTONS - BOTH PAGES
+   ======================================== */
+
+.button {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 15px 30px;
+
+    background-color: #c9a45c;
+    color: #080808;
+
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+
+    transition: background-color 0.3s,
+                transform 0.3s;
+}
+
+.button:hover {
+    background-color: white;
+    transform: translateY(-3px);
+}
+
+
+/* ========================================
+   5. HOME PAGE - SECTION HEADINGS
+   ======================================== */
+
+.collection h2,
+.categories h2,
+.about-preview h2 {
+    font-size: 42px;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+}
+
+.section-description {
+    color: #ccc;
+    font-size: 1rem;
+    max-width: 600px;
+    margin: 0 auto 50px;
+}
+
+
+/* ========================================
+   6. HOME PAGE - FEATURED CARS
+   ======================================== */
+
+.collection {
+    padding: 100px 8%;
+    text-align: center;
+}
+
+.cars {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+}
+
+.car {
+    background-color: #171717;
+    flex: 1;
+    min-width: 0;
+    text-align: left;
+    overflow: hidden;
+
+    border: 1px solid #292929;
+
+    transition: transform 0.3s,
+                border-color 0.3s;
+}
+
+.car:hover {
+    transform: translateY(-8px);
+    border-color: #c9a45c;
+}
+
+.car img {
+    display: block;
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+
+    transition: transform 0.4s;
+}
+
+.car:hover img {
+    transform: scale(1.04);
+}
+
+.car-details {
+    padding: 25px;
+}
+
+.car-type {
+    color: #c9a45c;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+}
+
+.car h3 {
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+
+/* ACCESSIBILITY: LARGER PARAGRAPHS */
+
+.car-details > p:not(.car-type) {
+    color: #ccc;
+    font-size: 1rem;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+
+/* ACCESSIBILITY: DESCRIPTIVE LINKS */
+
+.car a {
+    color: #d6b975;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.car a:hover {
+    color: white;
+}
+
+
+/* ========================================
+   7. HOME PAGE - CAR CATEGORIES
+   ======================================== */
+
+.categories {
+    padding: 100px 8%;
+    text-align: center;
+    background-color: #111;
+}
+
+.category-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.category {
+    min-height: 200px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 30px;
+    border: 1px solid #333;
+    background-color: #191919;
+    color: white;
+
+    transition: background-color 0.3s,
+                border-color 0.3s;
+}
+
+.category h3 {
+    font-size: 22px;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+}
+
+.category p {
+    color: #ccc;
+    font-size: 1rem;
+}
+
+.category:hover {
+    background-color: #c9a45c;
+    border-color: #c9a45c;
+    color: black;
+}
+
+.category:hover p {
+    color: #222;
+}
+
+
+/* ========================================
+   8. HOME PAGE - ABOUT PREVIEW
+   ======================================== */
+
+.about-preview {
+    padding: 120px 8%;
+    text-align: center;
+    background-color: #0b0b0b;
+}
+
+.about-preview > p:not(.small-title) {
+    color: #ddd;
+    font-size: 17px;
+    max-width: 750px;
+    margin: 20px auto;
+    line-height: 1.9;
+}
+
+
+/* ========================================
+   9. ABOUT PAGE - HERO SECTION
+   ======================================== */
+
+.about-hero {
+    min-height: 540px;
+
+    background-image:
+        linear-gradient(
+            rgba(0, 0, 0, 0.55),
+            rgba(0, 0, 0, 0.9)
+        ),
+        url("https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1800");
+
+    background-size: cover;
+    background-position: center;
+
+    display: flex;
+    align-items: center;
+    padding: 100px 10%;
+}
+
+.about-hero-content {
+    max-width: 750px;
+}
+
+.gold-label {
+    display: inline-block;
+    color: #d6b975;
+    border: 1px solid #756032;
+
+    padding: 8px 15px;
+    margin-bottom: 30px;
+
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+
+/* ACCESSIBILITY: MAIN ABOUT HEADING */
+
+.about-hero h1 {
+    font-family: Georgia, serif;
+    font-size: 58px;
+    font-weight: normal;
+    line-height: 1.4;
+    margin-bottom: 25px;
+}
+
+.hero-description {
+    color: #ddd;
+    font-size: 1rem;
+    line-height: 1.9;
+    max-width: 550px;
+}
+
+
+/* ========================================
+   10. ABOUT PAGE - COMPANY HISTORY
+   ======================================== */
+
+.company-history {
+    display: flex;
+    align-items: center;
+    gap: 70px;
+
+    padding: 110px 10%;
+    background-color: #050505;
+}
+
+.history-text,
+.history-image {
+    width: 50%;
+}
+
+.history-text h2 {
+    font-family: Georgia, serif;
+    font-size: 39px;
+    font-weight: normal;
+    line-height: 1.4;
+    margin-bottom: 30px;
+}
+
+
+/* ACCESSIBILITY: READABLE TEXT */
+
+.history-text > p:not(.gold-label) {
+    color: #ccc;
+    font-size: 1rem;
+    line-height: 2;
+    margin-bottom: 25px;
+}
+
+.history-image img {
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
+    display: block;
+}
+
+
+/* ========================================
+   11. ABOUT PAGE - COMPANY GROWTH
+   ======================================== */
+
+.company-growth {
+    display: flex;
+    align-items: center;
+    gap: 70px;
+
+    padding: 110px 10%;
+    background-color: #0b0b0b;
+}
+
+.growth-image,
+.growth-text {
+    width: 50%;
+}
+
+.growth-image img {
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
+    display: block;
+}
+
+.growth-text h2 {
+    font-family: Georgia, serif;
+    font-size: 39px;
+    font-weight: normal;
+    line-height: 1.4;
+    margin-bottom: 30px;
+}
+
+.growth-text > p:not(.gold-label) {
+    color: #ccc;
+    font-size: 1rem;
+    line-height: 2;
+    margin-bottom: 25px;
+}
+
+
+/* ========================================
+   12. ABOUT PAGE - FOUNDER
+   ======================================== */
+
+.founder-section {
+    display: flex;
+    align-items: center;
+    gap: 70px;
+
+    padding: 110px 10%;
+    background-color: #050505;
+}
+
+.founder-text {
+    width: 55%;
+}
+
+.founder-image {
+    width: 45%;
+}
+
+.founder-text h2 {
+    font-family: Georgia, serif;
+    font-size: 42px;
+    font-weight: normal;
+    margin-bottom: 30px;
+}
+
+.founder-text > p:not(.gold-label) {
+    color: #ccc;
+    font-size: 1rem;
+    line-height: 2;
+    margin-bottom: 25px;
+}
+
+.founder-image img {
+    width: 100%;
+    max-height: 500px;
+    object-fit: cover;
+    display: block;
+}
+
+
+/* ========================================
+   13. ABOUT PAGE - COMPANY VISION
+   ======================================== */
+
+.company-vision {
+    padding: 110px 20%;
+    text-align: center;
+    background-color: #0b0b0b;
+}
+
+.company-vision h2 {
+    font-family: Georgia, serif;
+    font-size: 44px;
+    font-weight: normal;
+    margin-bottom: 30px;
+}
+
+.company-vision > p:not(.gold-label) {
+    color: #ccc;
+    font-size: 1rem;
+    line-height: 2;
+    margin-bottom: 25px;
+}
+
+
+/* ========================================
+   14. HOME PAGE - FOOTER
+   ======================================== */
+
+footer {
+    text-align: center;
+    padding: 65px 8%;
+    background-color: #050505;
+    border-top: 1px solid #222;
+}
+
+footer h2 {
+    font-size: 22px;
+    letter-spacing: 4px;
+    margin-bottom: 15px;
+}
+
+footer p {
+    color: #bbb;
+    font-size: 1rem;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin: 30px 0;
+}
+
+.footer-links a {
+    color: #ddd;
+    font-size: 1rem;
+}
+
+.footer-links a:hover {
+    color: #c9a45c;
+    text-decoration: underline;
+}
+
+.copyright {
+    padding-top: 25px;
+    border-top: 1px solid #222;
+}
+
+
+/* ========================================
+   15. ABOUT PAGE - LUXURY FOOTER
+   ======================================== */
+
+.luxury-footer {
+    background-color: #050505;
+    border-top: 1px solid #252525;
+    padding: 80px 8% 25px;
+    text-align: left;
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 50px;
+}
+
+.footer-column h3 {
+    font-size: 18px;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.footer-column h3 span {
+    color: #c9a45c;
+}
+
+.footer-column h2 {
+    color: white;
+    font-size: 14px;
+    margin-bottom: 25px;
+    letter-spacing: 1px;
+}
+
+.footer-subtitle {
+    color: #d6b975;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.footer-column p {
+    color: #ccc;
+    font-size: 1rem;
+    line-height: 2;
+    margin-bottom: 15px;
+}
+
+.footer-column a:not(.contact-button) {
+    display: block;
+    color: #ddd;
+    font-size: 1rem;
+    margin-bottom: 15px;
+}
+
+.footer-column a:hover {
+    color: #c9a45c;
+    text-decoration: underline;
+}
+
+.contact-button {
+    display: inline-block;
+    border: 1px solid #c9a45c;
+    color: #d6b975;
+
+    padding: 12px 22px;
+    margin-top: 15px;
+
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+.contact-button:hover {
+    background-color: #c9a45c;
+    color: black;
+}
+
+.footer-bottom {
+    border-top: 1px solid #222;
+    margin-top: 70px;
+    padding-top: 25px;
+    text-align: center;
+}
+
+.footer-bottom p {
+    color: #bbb;
+    font-size: 14px;
+}
+
+
+/* ========================================
+   16. TABLET RESPONSIVE DESIGN
+   ======================================== */
+
+@media screen and (max-width: 900px) {
+
+    header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .hero {
+        min-height: 550px;
+    }
+
+    .hero h1 {
+        font-size: 48px;
+    }
+
+    .cars {
+        flex-wrap: wrap;
+    }
+
+    .car {
+        flex: 0 1 calc(50% - 15px);
+    }
+
+    .collection h2,
+    .categories h2,
+    .about-preview h2 {
+        font-size: 34px;
+    }
+
+    .about-hero h1 {
+        font-size: 45px;
+    }
+
+    .company-history,
+    .company-growth,
+    .founder-section {
+        gap: 30px;
+        padding: 70px 6%;
+    }
+
+    .history-text h2,
+    .growth-text h2 {
+        font-size: 30px;
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr 1fr;
+    }
+
+}
+
+
+/* ========================================
+   17. MOBILE RESPONSIVE DESIGN
+   ======================================== */
+
+@media screen and (max-width: 600px) {
+
+    /* NAVIGATION */
+
+    header {
+        padding: 25px 5%;
+    }
+
+    .site-logo {
+        font-size: 19px;
+        text-align: center;
+    }
+
+    .logo {
+        text-align: center;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    nav a {
+        font-size: 14px;
+        letter-spacing: 1px;
+    }
+
+    .enquire-button {
+        font-size: 12px;
+        padding: 12px 20px;
+    }
+
+
+    /* HOME HERO */
+
+    .hero {
+        min-height: 500px;
+        padding: 70px 6%;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+        letter-spacing: 2px;
+    }
+
+    .hero-text > p:not(.small-title) {
+        font-size: 1rem;
+    }
+
+    .small-title {
+        font-size: 12px;
+        letter-spacing: 3px;
+    }
+
+
+    /* HOME COLLECTION */
+
+    .collection,
+    .categories {
+        padding: 70px 6%;
+    }
+
+    .collection h2,
+    .categories h2,
+    .about-preview h2 {
+        font-size: 28px;
+        letter-spacing: 2px;
+    }
+
+    .cars {
+        flex-direction: column;
+    }
+
+    .car {
+        width: 100%;
+        flex: auto;
+    }
+
+    .car img {
+        height: 230px;
+    }
+
+
+    /* HOME CATEGORIES */
+
+    .category-list {
+        grid-template-columns: 1fr;
+    }
+
+    .category {
+        min-height: 150px;
+    }
+
+    .category h3 {
+        font-size: 19px;
+    }
+
+
+    /* HOME ABOUT PREVIEW */
+
+    .about-preview {
+        padding: 80px 6%;
+    }
+
+
+    /* ABOUT HERO */
+
+    .about-hero {
+        min-height: 480px;
+        padding: 70px 6%;
+    }
+
+    .about-hero h1 {
+        font-size: 35px;
+    }
+
+
+    /* ABOUT HISTORY, GROWTH, FOUNDER */
+
+    .company-history,
+    .company-growth,
+    .founder-section {
+        flex-direction: column;
+        padding: 70px 6%;
+    }
+
+    .history-text,
+    .history-image,
+    .growth-text,
+    .growth-image,
+    .founder-text,
+    .founder-image {
+        width: 100%;
+    }
+
+    .history-image img,
+    .growth-image img {
+        height: 300px;
+    }
+
+    .company-growth .growth-image {
+        order: 2;
+    }
+
+    .company-growth .growth-text {
+        order: 1;
+    }
+
+    .history-text h2,
+    .growth-text h2,
+    .founder-text h2 {
+        font-size: 30px;
+    }
+
+
+    /* ABOUT VISION */
+
+    .company-vision {
+        padding: 70px 6%;
+    }
+
+    .company-vision h2 {
+        font-size: 32px;
+    }
+
+
+    /* HOME FOOTER */
+
+    .footer-links {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    footer {
+        padding: 50px 6%;
+    }
+
+
+    /* ABOUT FOOTER */
+
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .luxury-footer {
+        padding: 60px 6% 25px;
+    }
+
+}
+
+
+/* ========================================
+   18. ACCESSIBILITY - REDUCED MOTION
+   ======================================== */
+
+/* ACCESSIBILITY: AVOID EXCESSIVE ANIMATIONS */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    .button,
+    .car,
+    .car img,
+    .category,
+    nav a,
+    .enquire-button {
+        transition: none;
+    }
+
+    .button:hover,
+    .car:hover,
+    .car:hover img {
+        transform: none;
+    }
+
+}
+
+
+
+/* ========================================
+   19. CONTACT PAGE
+   ======================================== */
+
+
+/* CONTACT HERO */
+
+.contact-hero {
+    background-color: #111;
+    padding: 100px 8%;
+    text-align: center;
+}
+
+.contact-hero h1 {
+    font-size: 50px;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+}
+
+.contact-hero > p:not(.gold-label) {
+    color: #ccc;
+    font-size: 1rem;
+    max-width: 650px;
+    margin: 0 auto;
+    line-height: 1.8;
+}
+
+
+/* CONTACT FORM SECTION */
+
+.contact-section {
+    background-color: #0b0b0b;
+    padding: 80px 8%;
+}
+
+.contact-form-container {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 45px;
+    background-color: #171717;
+    border: 1px solid #333;
+}
+
+.contact-form-container h2 {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.contact-form-container > p {
+    color: #ccc;
+    font-size: 1rem;
+    margin-bottom: 35px;
+}
+
+
+/* FORM LABELS */
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 1rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: white;
+}
+
+
+/* FORM INPUTS */
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 15px;
+
+    background-color: #222;
+    border: 1px solid #777;
+    color: white;
+
+    font-family: Arial, sans-serif;
+    font-size: 1rem;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #bbb;
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+
+/* ACCESSIBILITY: KEYBOARD FOCUS */
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: 3px solid #c9a45c;
+    outline-offset: 2px;
+}
+
+
+/* SUBMIT BUTTON */
+
+.contact-submit {
+    background-color: #c9a45c;
+    color: #080808;
+
+    padding: 15px 35px;
+    border: none;
+
+    font-family: Arial, sans-serif;
+    font-size: 1rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.contact-submit:hover {
+    background-color: white;
+}
+
+
+/* JAVASCRIPT VALIDATION MESSAGE */
+
+#form-message {
+    color: #f0bf72;
+    font-size: 1rem;
+    margin-bottom: 15px;
+}
+
+
+/* ========================================
+   20. CONTACT PAGE RESPONSIVE DESIGN
+   ======================================== */
+
+
+/* TABLET */
+
+@media screen and (max-width: 900px) {
+
+    .contact-hero h1 {
+        font-size: 40px;
+    }
+
+    .contact-form-container {
+        padding: 35px;
+    }
+
+}
+
+
+/* MOBILE */
+
+@media screen and (max-width: 600px) {
+
+    .contact-hero {
+        padding: 70px 6%;
+    }
+
+    .contact-hero h1 {
+        font-size: 30px;
+    }
+
+    .contact-section {
+        padding: 50px 6%;
+    }
+
+    .contact-form-container {
+        padding: 20px;
+    }
+
+    .contact-form-container h2 {
+        font-size: 24px;
+    }
+
+    .contact-submit {
+        width: 100%;
+    }
+
+}
+
+
+/* ACCESSIBILITY: REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .contact-submit {
+        transition: none;
+    }
+
+}
