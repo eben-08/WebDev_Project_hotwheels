@@ -38,7 +38,6 @@
 
         </div>
 
-
         <nav aria-label="Main navigation">
 
             <a href="index.html">
@@ -104,7 +103,7 @@
 
                 <!-- CONTACT FORM -->
 
-                <form onsubmit="return validateForm()">
+                <form id="contact-form">
 
                     <!-- FIRST NAME -->
 
@@ -120,6 +119,7 @@
                             name="firstName"
                             placeholder="Enter your first name"
                             autocomplete="given-name"
+                            minlength="2"
                             required>
 
                     </div>
@@ -139,6 +139,7 @@
                             name="lastName"
                             placeholder="Enter your last name"
                             autocomplete="family-name"
+                            minlength="2"
                             required>
 
                     </div>
@@ -158,6 +159,25 @@
                             name="email"
                             placeholder="Enter your email address"
                             autocomplete="email"
+                            required>
+
+                    </div>
+
+
+                    <!-- PHONE NUMBER -->
+
+                    <div class="form-group">
+
+                        <label for="phone">
+                            Phone Number
+                        </label>
+
+                        <input
+                            type="tel"
+                            id="phone"
+                            name="phone"
+                            placeholder="Enter your phone number"
+                            autocomplete="tel"
                             required>
 
                     </div>
@@ -215,7 +235,7 @@
                     </div>
 
 
-                    <!-- VALIDATION MESSAGE -->
+                    <!-- FORM VALIDATION MESSAGE -->
 
                     <p id="form-message"
                        role="status"
@@ -279,9 +299,19 @@
 
     <script>
 
-        // Function to validate the contact form
+        // Get the contact form
 
-        function validateForm() {
+        var form = document.getElementById("contact-form");
+
+
+        // Check the form when submitted
+
+        form.addEventListener("submit", function(event) {
+
+            // Prevent the page from reloading
+
+            event.preventDefault();
+
 
             // Get the values entered by the user
 
@@ -291,11 +321,8 @@
             var lastName =
                 document.getElementById("last-name").value.trim();
 
-            var email =
-                document.getElementById("email").value.trim();
-
-            var reason =
-                document.getElementById("reason").value;
+            var phone =
+                document.getElementById("phone").value.trim();
 
             var message =
                 document.getElementById("message").value.trim();
@@ -304,7 +331,7 @@
                 document.getElementById("form-message");
 
 
-            // Clear previous validation message
+            // Clear previous messages
 
             formMessage.textContent = "";
 
@@ -318,77 +345,61 @@
 
                 document.getElementById("first-name").focus();
 
-                return false;
             }
 
 
             // LAST NAME VALIDATION
 
-            if (lastName.length < 2) {
+            else if (lastName.length < 2) {
 
                 formMessage.textContent =
                     "Please enter at least 2 characters for your last name.";
 
                 document.getElementById("last-name").focus();
 
-                return false;
             }
 
 
-            // EMAIL VALIDATION
+            // PHONE NUMBER VALIDATION
 
-            var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-            if (!emailRegex.test(email)) {
-
-                formMessage.textContent =
-                    "Please enter a valid email address.";
-
-                document.getElementById("email").focus();
-
-                return false;
-            }
-
-
-            // REASON FOR INQUIRY VALIDATION
-
-            if (reason == "") {
+            else if (!/^[0-9+()\s-]+$/.test(phone) ||
+                     phone.replace(/\D/g, "").length < 7) {
 
                 formMessage.textContent =
-                    "Please select a reason for your inquiry.";
+                    "Please enter a valid phone number with at least 7 digits.";
 
-                document.getElementById("reason").focus();
+                document.getElementById("phone").focus();
 
-                return false;
             }
 
 
             // MESSAGE VALIDATION
 
-            if (message.length < 10) {
+            else if (message.length < 10) {
 
                 formMessage.textContent =
                     "Your message must contain at least 10 characters.";
 
                 document.getElementById("message").focus();
 
-                return false;
             }
 
 
             // SUCCESSFUL VALIDATION
 
-            formMessage.textContent =
-                "Your form is valid. This is a demonstration form and your message has not been sent.";
+            else {
 
-            // Prevent submission because no server is connected
+                formMessage.textContent =
+                    "Your form is valid. This is a demonstration form and your message has not been sent.";
 
-            return false;
+            }
 
-        }
+        });
 
     </script>
 
 </body>
 </html>
+
+
 
