@@ -4,7 +4,6 @@
 
 <head>
     <meta charset="UTF-8">
-
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
@@ -119,7 +118,6 @@
                             name="firstName"
                             placeholder="Enter your first name"
                             autocomplete="given-name"
-                            minlength="2"
                             required>
 
                     </div>
@@ -139,7 +137,6 @@
                             name="lastName"
                             placeholder="Enter your last name"
                             autocomplete="family-name"
-                            minlength="2"
                             required>
 
                     </div>
@@ -159,25 +156,6 @@
                             name="email"
                             placeholder="Enter your email address"
                             autocomplete="email"
-                            required>
-
-                    </div>
-
-
-                    <!-- PHONE NUMBER -->
-
-                    <div class="form-group">
-
-                        <label for="phone">
-                            Phone Number
-                        </label>
-
-                        <input
-                            type="tel"
-                            id="phone"
-                            name="phone"
-                            placeholder="Enter your phone number"
-                            autocomplete="tel"
                             required>
 
                     </div>
@@ -235,7 +213,7 @@
                     </div>
 
 
-                    <!-- FORM VALIDATION MESSAGE -->
+                    <!-- VALIDATION MESSAGE -->
 
                     <p id="form-message"
                        role="status"
@@ -321,9 +299,6 @@
             var lastName =
                 document.getElementById("last-name").value.trim();
 
-            var phone =
-                document.getElementById("phone").value.trim();
-
             var message =
                 document.getElementById("message").value.trim();
 
@@ -360,19 +335,6 @@
             }
 
 
-            // PHONE NUMBER VALIDATION
-
-            else if (!/^[0-9+()\s-]+$/.test(phone) ||
-                     phone.replace(/\D/g, "").length < 7) {
-
-                formMessage.textContent =
-                    "Please enter a valid phone number with at least 7 digits.";
-
-                document.getElementById("phone").focus();
-
-            }
-
-
             // MESSAGE VALIDATION
 
             else if (message.length < 10) {
@@ -400,6 +362,7 @@
 
 </body>
 </html>
+
 
 
 

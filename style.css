@@ -1048,6 +1048,7 @@ footer p {
 }
 
 
+
 /* ========================================
    19. CONTACT PAGE
    ======================================== */
@@ -1125,11 +1126,9 @@ footer p {
 .form-group textarea {
     width: 100%;
     padding: 15px;
-
     background-color: #222;
     border: 1px solid #777;
     color: white;
-
     font-family: Arial, sans-serif;
     font-size: 1rem;
 }
@@ -1159,7 +1158,6 @@ footer p {
 .contact-submit {
     background-color: #c9a45c;
     color: #080808;
-
     padding: 15px 35px;
     border: none;
 
@@ -1246,4 +1244,3 @@ footer p {
     }
 
 }
-
