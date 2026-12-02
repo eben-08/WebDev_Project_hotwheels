@@ -1,0 +1,394 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Contact Us | Wheels on Fire</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ACCESSIBILITY: SKIP NAVIGATION -->
+
+    <a href="#main-content" class="skip-link">
+        Skip to main content
+    </a>
+
+
+    <!-- NAVIGATION BAR -->
+
+    <header>
+
+        <div class="logo">
+
+            <p class="site-logo">
+                WHEELS ON <span>FIRE</span>
+            </p>
+
+            <p>
+                AN EXCLUSIVE AUTOMOTIVE COLLECTION
+            </p>
+
+        </div>
+
+
+        <nav aria-label="Main navigation">
+
+            <a href="index.html">
+                Home
+            </a>
+
+            <a href="index.html#collection">
+                Collection
+            </a>
+
+            <a href="index.html#categories">
+                Categories
+            </a>
+
+            <a href="about.html">
+                About
+            </a>
+
+            <a href="contact.html" aria-current="page">
+                Contact
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <main id="main-content">
+
+        <!-- CONTACT HERO SECTION -->
+
+        <section class="contact-hero">
+
+            <p class="gold-label">
+                CONTACT US
+            </p>
+
+            <h1>GET IN TOUCH</h1>
+
+            <p>
+                Have a question about our collection?
+                We would love to hear from you.
+                Complete the form below to contact
+                Wheels on Fire.
+            </p>
+
+        </section>
+
+
+        <!-- CONTACT FORM SECTION -->
+
+        <section class="contact-section">
+
+            <div class="contact-form-container">
+
+                <h2>Send Us a Message</h2>
+
+                <p>
+                    Please complete the following form.
+                    All fields are required.
+                </p>
+
+
+                <!-- CONTACT FORM -->
+
+                <form onsubmit="return validateForm()">
+
+                    <!-- FIRST NAME -->
+
+                    <div class="form-group">
+
+                        <label for="first-name">
+                            First Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="first-name"
+                            name="firstName"
+                            placeholder="Enter your first name"
+                            autocomplete="given-name"
+                            required>
+
+                    </div>
+
+
+                    <!-- LAST NAME -->
+
+                    <div class="form-group">
+
+                        <label for="last-name">
+                            Last Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="last-name"
+                            name="lastName"
+                            placeholder="Enter your last name"
+                            autocomplete="family-name"
+                            required>
+
+                    </div>
+
+
+                    <!-- EMAIL ADDRESS -->
+
+                    <div class="form-group">
+
+                        <label for="email">
+                            Email Address
+                        </label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Enter your email address"
+                            autocomplete="email"
+                            required>
+
+                    </div>
+
+
+                    <!-- REASON FOR INQUIRY -->
+
+                    <div class="form-group">
+
+                        <label for="reason">
+                            Reason for Inquiry
+                        </label>
+
+                        <select
+                            id="reason"
+                            name="reason"
+                            required>
+
+                            <option value="">
+                                Select a reason
+                            </option>
+
+                            <option value="general">
+                                General
+                            </option>
+
+                            <option value="feedback">
+                                Feedback
+                            </option>
+
+                            <option value="technical">
+                                Technical Support
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- MESSAGE -->
+
+                    <div class="form-group">
+
+                        <label for="message">
+                            Message
+                        </label>
+
+                        <textarea
+                            id="message"
+                            name="message"
+                            rows="6"
+                            placeholder="Write your message here"
+                            required></textarea>
+
+                    </div>
+
+
+                    <!-- VALIDATION MESSAGE -->
+
+                    <p id="form-message"
+                       role="status"
+                       aria-live="polite"></p>
+
+
+                    <!-- SUBMIT BUTTON -->
+
+                    <button type="submit"
+                            class="contact-submit">
+                        SEND MESSAGE
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <h2>WHEELS ON FIRE</h2>
+
+        <p>
+            Driven by passion. Defined by excellence.
+        </p>
+
+        <div class="footer-links">
+
+            <a href="index.html">Home</a>
+
+            <a href="index.html#collection">
+                Collection
+            </a>
+
+            <a href="index.html#categories">
+                Categories
+            </a>
+
+            <a href="about.html">About</a>
+
+            <a href="contact.html">Contact</a>
+
+        </div>
+
+        <p class="copyright">
+            &copy; 2026 Wheels on Fire - John O'Reilly
+        </p>
+
+    </footer>
+
+
+    <!-- ========================================
+         JAVASCRIPT FORM VALIDATION
+         ======================================== -->
+
+    <script>
+
+        // Function to validate the contact form
+
+        function validateForm() {
+
+            // Get the values entered by the user
+
+            var firstName =
+                document.getElementById("first-name").value.trim();
+
+            var lastName =
+                document.getElementById("last-name").value.trim();
+
+            var email =
+                document.getElementById("email").value.trim();
+
+            var reason =
+                document.getElementById("reason").value;
+
+            var message =
+                document.getElementById("message").value.trim();
+
+            var formMessage =
+                document.getElementById("form-message");
+
+
+            // Clear previous validation message
+
+            formMessage.textContent = "";
+
+
+            // FIRST NAME VALIDATION
+
+            if (firstName.length < 2) {
+
+                formMessage.textContent =
+                    "Please enter at least 2 characters for your first name.";
+
+                document.getElementById("first-name").focus();
+
+                return false;
+            }
+
+
+            // LAST NAME VALIDATION
+
+            if (lastName.length < 2) {
+
+                formMessage.textContent =
+                    "Please enter at least 2 characters for your last name.";
+
+                document.getElementById("last-name").focus();
+
+                return false;
+            }
+
+
+            // EMAIL VALIDATION
+
+            var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (!emailRegex.test(email)) {
+
+                formMessage.textContent =
+                    "Please enter a valid email address.";
+
+                document.getElementById("email").focus();
+
+                return false;
+            }
+
+
+            // REASON FOR INQUIRY VALIDATION
+
+            if (reason == "") {
+
+                formMessage.textContent =
+                    "Please select a reason for your inquiry.";
+
+                document.getElementById("reason").focus();
+
+                return false;
+            }
+
+
+            // MESSAGE VALIDATION
+
+            if (message.length < 10) {
+
+                formMessage.textContent =
+                    "Your message must contain at least 10 characters.";
+
+                document.getElementById("message").focus();
+
+                return false;
+            }
+
+
+            // SUCCESSFUL VALIDATION
+
+            formMessage.textContent =
+                "Your form is valid. This is a demonstration form and your message has not been sent.";
+
+            // Prevent submission because no server is connected
+
+            return false;
+
+        }
+
+    </script>
+
+</body>
+</html>
+
